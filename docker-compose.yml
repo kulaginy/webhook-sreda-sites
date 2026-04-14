@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  armgs-webhook:
+    image: webhook2:v0.5.5
+    build: .
+    container_name: armgs-webhook
+    restart: unless-stopped
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "9095:9095"
+    env_file:
+      - .env
